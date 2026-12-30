@@ -15,6 +15,7 @@ import { AffiliateService } from '@app/core/service/affiliate-service/affiliate.
 import { UserAffiliate } from '@app/core/models/user-affiliate-model/user.affiliate.model';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AuthService } from '@app/core/service/authentication-service/auth.service';
 
 @Component({
   selector: 'app-my-profile-edit-password-modal',
@@ -35,6 +36,7 @@ export class MyProfileEditPasswordModalComponent implements OnInit {
   constructor(
     private modalService: NgbModal,
     private affiliateService: AffiliateService,
+    private authService: AuthService,
     private formBuilder: FormBuilder,
     private toastr: ToastrService,
     private cdr: ChangeDetectorRef
@@ -128,6 +130,7 @@ export class MyProfileEditPasswordModalComponent implements OnInit {
       .updatePassword(this.credentials)
       .subscribe(response => {
         if (response.success) {
+          this.authService.renewAffiliateSession(response.data);
           this.showSuccess('The password has been successfully updated!');
           this.closeModals();
         } else {
